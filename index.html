@@ -327,30 +327,73 @@
         </article>
 
         <article class="rx">
-  <h3>Star Clustering for Community Detection in Social Networks: Beyond the Hub Effect with Star+</h3>
+  <h3>Star+: Refining Star Clustering for Parameter-Free Community Detection in Social Networks</h3>
   <p class="rx-meta">
-    <span class="status prep">Submitted</span>
+    <span class="status prep">Paper · Submitted</span>
     <span>Extends the B.Sc. thesis <em>The Star Paradigm: Redefining Social Network Clustering</em>, supervised by <b>Dr. Sanjit Kumar Saha</b></span>
   </p>
   <p>
-    Star+ keeps the star cover from Star Clustering, where high-degree hubs seed the clusters, and adds a refinement
-    phase. In that phase, nodes move to the neighbouring group that raises modularity most, and groups merge until
-    nothing changes. You don't need to set the number of communities in advance, and the method is deterministic.
-    It was tested against Star, K-Means and K-Medoids on Karate Club, American College Football and Political Books,
-    with ground-truth groups. K-Means and K-Medoids were given the true number of groups.
+    Star+ builds on the Star clustering algorithm of Aslam, Pelekhov and Rus. It keeps the Star cover as its first phase.
+    A second phase then repairs the small, broken-up clusters that Star leaves on social networks. Star+ needs no preset
+    number of groups <em>k</em>, and because it uses no random numbers, it gives the same result every time.
+  </p>
+  <ul class="rx-points">
+    <li><strong>Star cover:</strong> the free node with the most neighbours becomes a hub, and it forms a cluster with its free neighbours. This repeats until every node has a cluster.</li>
+    <li><strong>Local moving:</strong> each node moves to the neighbouring cluster that raises modularity <em>Q</em> the most, until a full sweep moves no node.</li>
+    <li><strong>Merging:</strong> the pair of neighbouring clusters with the largest gain in <em>Q</em> is joined, until no join helps. Moving and merging repeat until nothing changes. On the three datasets this took 2 to 3 rounds.</li>
+  </ul>
+  <p>
+    <strong>Stage 1</strong> runs the original Star as a baseline against K-Means and K-Medoids. Star splits real communities
+    into too many groups (4 for 2, 18 for 12, 21 for 3), which lowers modularity.
+    <strong>Stage 2</strong> compares Star+ with Star, K-Means and K-Medoids on Karate Club, American College Football and
+    Political Books. K-Means and K-Medoids were given the true number of groups; Star and Star+ were not.
+    Star+ raises pairwise F1 over Star on all three networks and has the highest modularity of all four methods on every network.
+    On Political Books it beats both baselines on every score. On Football it beats K-Medoids and comes within 0.053 F1 of K-Means.
+    On Karate Club both baselines score higher.
   </p>
   <div class="stats">
     <div><strong>0.50 → 0.82</strong><span>pairwise F1 on College Football (Star → Star+)</span></div>
     <div><strong>0.42 → 0.78</strong><span>pairwise F1 on Political Books (Star → Star+)</span></div>
+    <div><strong>21 → 5</strong><span>groups found on Political Books (3 true groups)</span></div>
     <div><strong>0.61</strong><span>modularity on Football, above K-Means (0.59)</span></div>
-    <div><strong>500–3,000</strong><span>nodes in LFR scalability tests</span></div>
+    <div><strong>4–12×</strong><span>faster than K-Means on the three real networks</span></div>
+    <div><strong>0.50 s</strong><span>on 3,000-node LFR graphs, against 15.5 s (K-Medoids) and 28.0 s (K-Means)</span></div>
   </div>
   <div class="rx-links">
-            <a class="code-btn" href="https://github.com/IrtifaHaider/Social_Network_Clustering_using_Star_Clustering_Algoritm" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.870-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.530-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-              Code
-            </a>
-          </div>
+    <a class="code-btn" href="https://github.com/IrtifaHaider/Social_Network_Clustering_using_Star_Clustering_Algoritm" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      Code
+    </a>
+    <a class="code-btn" href="https://github.com/IrtifaHaider/Social_Network_Clustering_using_Star_Clustering_Algoritm/blob/main/B.Sc.%20Thesis%20Paper_The_Star_Paradigm__Redefining_Social_Network_Clustering.pdf" target="_blank" rel="noopener">
+      <svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+      Thesis
+    </a>
+  </div>
+</article>
+        <article class="rx">
+  <h3>Star Clustering for Community Detection in Social Networks: Beyond the Hub Effect with Star+</h3>
+  <p class="rx-meta">
+    <span class="status wip"> Manuscript in preparation</span>
+    <span>Extends the work <em>Star+: Refining Star Clustering for Community Detection in Social Networks</em></span>
+  </p>
+  <p>
+    The work tested Star+ against centroid-based clustering (K-Means and K-Medoids). This extension tests it
+    against dedicated community detection methods: Louvain and Leiden (modularity optimization), Infomap (information
+    compression) and label propagation. It studies how well Star+ recovers planted communities, how it behaves near the
+    resolution limit, how stable it is when the network changes, and whether the star cover itself matters.
+  </p>
+  <ul class="rx-points">
+    <li><strong>Why Star fails:</strong> a star can hold at most its hub's neighbours plus one node, so larger communities are cut up. On 1,000-node LFR graphs the star cover returns 106–130 groups for about 22 planted ones.</li>
+    <li><strong>Benchmarks:</strong> Karate Club, Les Misérables, College Football, Political Books, and LFR graphs with mixing μ = 0.1–0.7 (10 graphs each), with paired Wilcoxon tests; timing on graphs up to 50,000 nodes.</li>
+    <li><strong>Findings:</strong> Star+ matches Louvain and Leiden when communities are clear, and has higher NMI than both when they are blurred (μ = 0.4–0.6). Infomap is better on large, clean networks.</li>
+    <li><strong>Ablation:</strong> the same refinement started from single nodes instead of the star cover gives lower NMI from μ = 0.3 on and needs more node visits, so the star start helps.</li>
+  </ul>
+  <div class="stats">
+    <div><strong>0.86 vs 0.83</strong><span>NMI of Star+ vs Leiden on LFR at μ = 0.4</span></div>
+    <div><strong>0.53 vs 0.37</strong><span>stability (NMI after 1% rewiring) vs Louvain at μ = 0.5</span></div>
+    <div><strong>8.9 s</strong><span>on 50,000 nodes and 463,000 edges, same as Louvain in Python</span></div>
+    <div><strong>0</strong><span>random numbers: the same partition on every run</span></div>
+  </div>
 </article>
 
         <article class="rx">
